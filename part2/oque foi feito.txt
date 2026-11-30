@@ -1,0 +1,4 @@
+- Foi adicionado um filtro por letra inicial: uma barra com as letras (A, B, C...) abaixo dos filtros de tipo
+- Ao clicar em uma letra, aparecem só os pokémons cujo nome começa com ela
+- Clicar de novo na mesma letra volta a mostrar todos
+- O filtro funciona junto com a busca, o tipo e as abas Todos/Favoritos
