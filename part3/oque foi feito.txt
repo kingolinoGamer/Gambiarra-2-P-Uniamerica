@@ -1,0 +1,3 @@
+- Foi adicionado um botão para alternar entre a versão normal e a versão shiny do pokémon
+- A imagem muda tanto na tela verde quanto no cartão de status
+- O modo shiny continua ligado ao trocar de pokémon, para ver vários em shiny seguidos
