@@ -1,0 +1,4 @@
+- Foi adicionado um filtro por raridade: Comum, Raro, Lendário e Mítico
+- A raridade vem da PokeAPI: mítico e lendário pelos dados da espécie, e raro pela taxa de captura baixa (45 ou menos)
+- A raridade do pokémon aparece na tela verde, e os cards raros, lendários e míticos ganham uma bolinha colorida
+- O filtro funciona junto com letra, tipo, busca e favoritos
