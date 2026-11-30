@@ -1,0 +1,162 @@
+From 9c42e2c092149fcf3289680bf0e91891b0d0e3e5 Mon Sep 17 00:00:00 2001
+From: Aluno <aluno@exemplo.com>
+Date: Sun, 29 Nov 2026 21:28:27 +0000
+Subject: [PATCH 1/4] =?UTF-8?q?feat:=20filtrar=20Pok=C3=A9mon=20pela=20let?=
+ =?UTF-8?q?ra=20inicial=20(Hist=C3=B3ria=202)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- html: nova barra .filtrosLetra abaixo dos filtros de tipo
+- js: criarFiltrosLetra() cria os botões Todas + letras (só as que existem)
+- js: variável letraSelecionada e condição combinaLetra em aplicarFiltros(),
+  que usa startsWith() para mostrar só nomes que COMEÇAM com a letra
+- js: clicar de novo na letra ativa volta para "Todas"
+- css: estilo dos botões de letra (.botaoLetra), ativo em vermelho
+- funciona junto com busca, tipo e abas Todos/Favoritos
+---
+ mensal3.css  | 32 ++++++++++++++++++++++++++++++++
+ mensal3.html |  3 +++
+ mensal3.js   | 41 ++++++++++++++++++++++++++++++++++++++++-
+ 3 files changed, 75 insertions(+), 1 deletion(-)
+
+diff --git a/mensal3.css b/mensal3.css
+index e1a9d20..e5072e0 100644
+--- a/mensal3.css
++++ b/mensal3.css
+@@ -326,6 +326,38 @@ button:focus-visible {
+     transform: scale(1.05);
+ }
+ 
++/* ===== FILTRO POR LETRA INICIAL ===== */
++.filtrosLetra {
++    display: flex;
++    gap: 6px;
++    flex-wrap: wrap;
++    width: 100%;
++}
++
++.botaoLetra {
++    min-width: 34px;
++    min-height: 34px;
++    padding: 0 10px;
++    border: 2px solid #c9cfd2;
++    border-radius: 8px;
++    background-color: #fff;
++    color: #3a4043;
++    font-family: "Press Start 2P", monospace;
++    font-size: 9px;
++    cursor: pointer;
++    transition: background-color 0.1s ease, color 0.1s ease;
++}
++
++.botaoLetra:hover {
++    background-color: #f0f2f3;
++}
++
++.botaoLetra.ativo {
++    background-color: #ef2d0b;
++    border-color: #ef2d0b;
++    color: #fff;
++}
++
+ /* ===== ABAS TODOS / FAVORITOS ===== */
+ .abas {
+     display: flex;
+diff --git a/mensal3.html b/mensal3.html
+index f388cc9..16cbd94 100644
+--- a/mensal3.html
++++ b/mensal3.html
+@@ -58,6 +58,9 @@
+ 
+             <nav class="filtrosTipo" aria-label="Filtrar por tipo"></nav>
+ 
++            <!-- Filtro pela letra inicial do nome -->
++            <nav class="filtrosLetra" aria-label="Filtrar pela letra inicial"></nav>
++
+             <!-- Abas: alternam entre todos os Pokémon e só os favoritos -->
+             <nav class="abas" aria-label="Alternar lista de Pokémon">
+                 <button type="button" id="abaTodos" class="aba ativa" aria-pressed="true">
+diff --git a/mensal3.js b/mensal3.js
+index 100be2d..3bafdcd 100644
+--- a/mensal3.js
++++ b/mensal3.js
+@@ -22,6 +22,7 @@ const meioSelecao = document.querySelector(".meioSelecao");
+ const proximo = document.querySelector(".proximo");
+ const anterior = document.querySelector(".anterior");
+ const filtrosTipo = document.querySelector(".filtrosTipo");
++const filtrosLetra = document.querySelector(".filtrosLetra");
+ const botaoFavoritar = document.querySelector("#botaoFavoritar");
+ const abaTodos = document.querySelector("#abaTodos");
+ const abaFavoritos = document.querySelector("#abaFavoritos");
+@@ -32,6 +33,7 @@ const pokemons = [];
+ let favoritos = carregarFavoritos();   
+ let indiceAtual = 0;                   
+ let tipoSelecionado = "all";
++let letraSelecionada = "all";
+ let abaAtual = "todos";                
+ let listaVisivel = [];                
+ 
+@@ -86,6 +88,7 @@ async function carregarPokemons() {
+     contadorFavoritos.textContent = favoritos.length;
+ 
+     criarFiltros();
++    criarFiltrosLetra();
+     aplicarFiltros();
+     mostrarDetalhes(pokemons[0]);
+   } catch (erro) {
+@@ -176,7 +179,11 @@ function aplicarFiltros() {
+       tipoSelecionado === "all" ||
+       pokemon.tipo.some(t => t.type.name === tipoSelecionado);
+ 
+-    return combinaAba && combinaNome && combinaTipo;
++    const combinaLetra =
++      letraSelecionada === "all" ||
++      pokemon.nome.toLowerCase().startsWith(letraSelecionada);
++
++    return combinaAba && combinaNome && combinaTipo && combinaLetra;
+   });
+ 
+   renderizarCards(filtrados);
+@@ -219,6 +226,38 @@ function criarFiltros() {
+   });
+ }
+ 
++function criarFiltrosLetra() {
++  filtrosLetra.innerHTML = "";
++
++  // só mostra letras que realmente começam algum nome
++  const letras = [...new Set(pokemons.map(p => p.nome[0].toLowerCase()))].sort();
++
++  ["all", ...letras].forEach(letra => {
++    const botao = document.createElement("button");
++    botao.type = "button";
++    botao.className = "botaoLetra";
++    botao.dataset.letra = letra;
++    botao.textContent = letra === "all" ? "Todas" : letra.toUpperCase();
++    botao.setAttribute("aria-pressed", String(letra === "all"));
++    if (letra === "all") botao.classList.add("ativo");
++
++    botao.addEventListener("click", () => {
++      // clicar de novo na letra ativa volta para "Todas"
++      letraSelecionada = (letra === letraSelecionada) ? "all" : letra;
++
++      filtrosLetra.querySelectorAll(".botaoLetra").forEach(b => {
++        const ativo = b.dataset.letra === letraSelecionada;
++        b.classList.toggle("ativo", ativo);
++        b.setAttribute("aria-pressed", String(ativo));
++      });
++
++      aplicarFiltros();
++    });
++
++    filtrosLetra.appendChild(botao);
++  });
++}
++
+ function mostrarDetalhes(pokemon) {
+   poderes.innerHTML = "";
+   estatisticas.innerHTML = "";
+-- 
+2.43.0
+

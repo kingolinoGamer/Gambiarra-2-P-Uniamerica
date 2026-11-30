@@ -1,0 +1,174 @@
+From 3ce9b8eebe9188a6b418cc3eef5f707dc53c65f6 Mon Sep 17 00:00:00 2001
+From: Aluno <aluno@exemplo.com>
+Date: Sun, 29 Nov 2026 21:28:27 +0000
+Subject: [PATCH 2/4] =?UTF-8?q?feat:=20alternar=20entre=20vers=C3=A3o=20no?=
+ =?UTF-8?q?rmal=20e=20shiny=20(Hist=C3=B3ria=203)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- html: botão #botaoShiny no painel esquerdo, abaixo da tela verde
+- js: estruturarPokemon() agora guarda também front_shiny da API
+- js: variável shinyAtivo e função spriteAtual(), que escolhe a imagem
+  (usa a normal se o Pokémon não tiver shiny)
+- js: alternarShiny() inverte o modo, atualiza o botão e redesenha o Pokémon
+- js: mostrarDetalhes() usa spriteAtual() nas duas imagens grandes
+- o modo shiny continua ligado ao trocar de Pokémon
+- css: estilo do botão (.botaoShiny), amarelo quando ativo
+---
+ mensal3.css  | 30 ++++++++++++++++++++++++++++++
+ mensal3.html |  4 ++++
+ mensal3.js   | 41 ++++++++++++++++++++++++++++++++++++-----
+ 3 files changed, 70 insertions(+), 5 deletions(-)
+
+diff --git a/mensal3.css b/mensal3.css
+index e5072e0..64931db 100644
+--- a/mensal3.css
++++ b/mensal3.css
+@@ -144,6 +144,36 @@ button:focus-visible {
+     font-size: 9px;
+ }
+ 
++/* ===== BOTÃO SHINY ===== */
++.botaoShiny {
++    width: 100%;
++    max-width: 260px;
++    min-height: 40px;
++    padding: 0 12px;
++    border: 3px solid #2b2b2b;
++    border-radius: 8px;
++    background-color: #f2f2ee;
++    color: #2b2b2b;
++    font-family: "Press Start 2P", monospace;
++    font-size: 10px;
++    cursor: pointer;
++    box-shadow: 0 3px 0 #000;
++    transition: background-color 0.15s ease;
++}
++
++.botaoShiny:hover {
++    background-color: #fff;
++}
++
++.botaoShiny:active {
++    transform: translateY(2px);
++    box-shadow: 0 1px 0 #000;
++}
++
++.botaoShiny.ativo {
++    background-color: #ffd84a;
++}
++
+ .botaoDirecional {
+     width: 44px;
+     height: 44px;
+diff --git a/mensal3.html b/mensal3.html
+index 16cbd94..2e797c9 100644
+--- a/mensal3.html
++++ b/mensal3.html
+@@ -27,6 +27,10 @@
+                 <div class="linhaInferior"></div>
+             </section>
+ 
++            <button type="button" id="botaoShiny" class="botaoShiny" aria-pressed="false">
++                <span aria-hidden="true">&#10024;</span> Versão normal
++            </button>
++
+             <div class="botaoDirecional" aria-hidden="true"></div>
+ 
+             <nav class="botoes" aria-label="Navegar entre os Pokémon">
+diff --git a/mensal3.js b/mensal3.js
+index 3bafdcd..bca6462 100644
+--- a/mensal3.js
++++ b/mensal3.js
+@@ -24,6 +24,7 @@ const anterior = document.querySelector(".anterior");
+ const filtrosTipo = document.querySelector(".filtrosTipo");
+ const filtrosLetra = document.querySelector(".filtrosLetra");
+ const botaoFavoritar = document.querySelector("#botaoFavoritar");
++const botaoShiny = document.querySelector("#botaoShiny");
+ const abaTodos = document.querySelector("#abaTodos");
+ const abaFavoritos = document.querySelector("#abaFavoritos");
+ const contadorTodos = document.querySelector("#contadorTodos");
+@@ -32,6 +33,7 @@ const contadorFavoritos = document.querySelector("#contadorFavoritos");
+ const pokemons = [];
+ let favoritos = carregarFavoritos();   
+ let indiceAtual = 0;                   
++let shinyAtivo = false;
+ let tipoSelecionado = "all";
+ let letraSelecionada = "all";
+ let abaAtual = "todos";                
+@@ -46,10 +48,21 @@ function estruturarPokemon(d) {
+     tipo: d.types,
+     habilidades: d.abilities,
+     status: d.stats,
+-    sprites: { front_default: d.sprites.front_default }
++    sprites: {
++      front_default: d.sprites.front_default,
++      front_shiny: d.sprites.front_shiny
++    }
+   };
+ }
+ 
++// devolve a imagem certa conforme o modo (normal ou shiny)
++function spriteAtual(pokemon) {
++  if (shinyAtivo && pokemon.sprites.front_shiny) {
++    return pokemon.sprites.front_shiny;
++  }
++  return pokemon.sprites.front_default;
++}
++
+ function carregarFavoritos() {
+   try {
+     const salvos = localStorage.getItem("pokemonFavoritos");
+@@ -269,12 +282,12 @@ function mostrarDetalhes(pokemon) {
+   tipos.textContent = "Tipo: " + pokemon.tipo.map(t => t.type.name).join(", ");
+ 
+   const imgGrande = document.createElement("img");
+-  imgGrande.src = pokemon.sprites.front_default;
+-  imgGrande.alt = pokemon.nome;
++  imgGrande.src = spriteAtual(pokemon);
++  imgGrande.alt = shinyAtivo ? `${pokemon.nome} (shiny)` : pokemon.nome;
+ 
+   const imgEstatisticas = document.createElement("img");
+-  imgEstatisticas.src = pokemon.sprites.front_default;
+-  imgEstatisticas.alt = pokemon.nome;
++  imgEstatisticas.src = spriteAtual(pokemon);
++  imgEstatisticas.alt = shinyAtivo ? `${pokemon.nome} (shiny)` : pokemon.nome;
+ 
+   const nome = document.createElement("p");
+   nome.className = "nomeTexto";
+@@ -342,6 +355,22 @@ function mostrarDetalhes(pokemon) {
+   marcarSelecionado();
+ }
+ 
++function atualizarBotaoShiny() {
++  botaoShiny.classList.toggle("ativo", shinyAtivo);
++  botaoShiny.setAttribute("aria-pressed", String(shinyAtivo));
++  botaoShiny.innerHTML =
++    '<span aria-hidden="true">&#10024;</span> ' +
++    (shinyAtivo ? "Versão shiny" : "Versão normal");
++}
++
++function alternarShiny() {
++  shinyAtivo = !shinyAtivo;
++  atualizarBotaoShiny();
++
++  const atual = pokemons[indiceAtual];
++  if (atual) mostrarDetalhes(atual);
++}
++
+ function atualizarBotaoFavoritar(pokemon) {
+   const favoritado = favoritos.includes(pokemon.id);
+   const rotulo = favoritado ? "Remover dos favoritos" : "Adicionar aos favoritos";
+@@ -417,6 +446,8 @@ function navegar(passo) {
+ 
+ pesquisar.addEventListener("input", aplicarFiltros);
+ 
++botaoShiny.addEventListener("click", alternarShiny);
++
+ proximo.addEventListener("click", () => navegar(1));
+ anterior.addEventListener("click", () => navegar(-1));
+ 
+-- 
+2.43.0
+
