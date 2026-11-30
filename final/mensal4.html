@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pokédex feita com HTML, CSS e JavaScript usando a PokeAPI.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="mensal4.css">
+    <script src="mensal4.js" defer></script>
+    <title>Minha Pokédex</title>
+</head>
+
+<body>
+    <main class="corpo">
+
+        <aside class="barraEsquerda" aria-label="Pokémon selecionado">
+            <header class="cabecalhoIcone">
+                <div class="iconeLed" aria-hidden="true"></div>
+                <h1 class="tituloPokedex">Minha Pokédex</h1>
+            </header>
+
+            <section class="selecao" aria-label="Tela do Pokémon" aria-live="polite">
+                <div class="linhaSuperior"></div>
+                <div class="meioSelecao"></div>
+                <div class="linhaInferior"></div>
+            </section>
+
+            <button type="button" id="botaoShiny" class="botaoShiny" aria-pressed="false">
+                <span aria-hidden="true">&#10024;</span> Versão normal
+            </button>
+
+            <nav class="botoes" aria-label="Navegar entre os Pokémon">
+                <button type="button" class="anterior"><span aria-hidden="true">&lt;</span> Anterior</button>
+                <button type="button" class="proximo">Próximo <span aria-hidden="true">&gt;</span></button>
+            </nav>
+
+            <button type="button" id="botaoInfo" class="botaoShiny botaoInfo" aria-expanded="false" aria-controls="painelInfo">
+                <span aria-hidden="true">+</span> Informações
+            </button>
+
+            <section id="painelInfo" class="painelInfo" aria-label="Informações do Pokémon" hidden>
+                <header class="painelCabecalho">
+                    <span class="painelIcone" aria-hidden="true"></span>
+                    <h2 class="painelTitulo">Informações</h2>
+                </header>
+                <div class="painelAbas" role="tablist" aria-label="Seções de informações">
+                    <button type="button" role="tab" class="painelAba ativa" data-aba="localizacao" aria-selected="true" aria-controls="conteudoInfo">Localização</button>
+                    <button type="button" role="tab" class="painelAba" data-aba="breeding" aria-selected="false" aria-controls="conteudoInfo">Breeding</button>
+                    <button type="button" role="tab" class="painelAba" data-aba="fraquezas" aria-selected="false" aria-controls="conteudoInfo">Fraquezas e resistências</button>
+                </div>
+                <div id="conteudoInfo" class="painelConteudo" role="tabpanel" aria-live="polite"></div>
+            </section>
+        </aside>
+
+        <section class="meioGrid" aria-label="Detalhes e lista de Pokémon">
+            <div class="info">
+                <!-- A estrela fica fora de .estatisticas porque o JS limpa essa div a cada Pokémon -->
+                <div class="cartaoDetalhes">
+                    <section class="estatisticas" aria-label="Status do Pokémon"></section>
+                    <button type="button" id="botaoFavoritar" class="botaoFavoritar" aria-pressed="false" aria-label="Adicionar aos favoritos" title="Adicionar aos favoritos">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2.6l2.85 5.78 6.38.93-4.61 4.49 1.09 6.35L12 17.16l-5.71 3 1.09-6.35-4.61-4.49 6.38-.93L12 2.6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="linhaBusca">
+                    <div class="habilidades"></div>
+                    <div class="pesquisa">
+                        <label for="pesquisar" class="visualmenteOculto">Buscar Pokémon por nome ou número</label>
+                        <input id="pesquisar" type="search" placeholder="Digite o nome ou o número" autocomplete="off">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botões que escolhem qual grupo de filtros aparece -->
+            <div class="seletorFiltro" role="tablist" aria-label="Escolher filtro">
+                <button type="button" role="tab" class="botaoSeletor ativo" data-filtro="tipos" aria-selected="true">Tipos</button>
+                <button type="button" role="tab" class="botaoSeletor" data-filtro="letras" aria-selected="false">Letras</button>
+                <button type="button" role="tab" class="botaoSeletor" data-filtro="raridade" aria-selected="false">Raridade</button>
+            </div>
+
+            <nav class="filtrosTipo" aria-label="Filtrar por tipo"></nav>
+            <nav class="filtrosLetra" aria-label="Filtrar pela letra inicial" hidden></nav>
+            <nav class="filtrosRaridade" aria-label="Filtrar por raridade" hidden></nav>
+
+            <!-- Abas: alternam entre todos os Pokémon e só os favoritos -->
+            <nav class="abas" aria-label="Alternar lista de Pokémon">
+                <button type="button" id="abaTodos" class="aba ativa" aria-pressed="true">
+                    Todos <span id="contadorTodos">0</span>
+                </button>
+                <button type="button" id="abaFavoritos" class="aba" aria-pressed="false">
+                    Favoritos <span id="contadorFavoritos">0</span>
+                </button>
+            </nav>
+
+            <section class="molduraLista" aria-label="Lista de Pokémon">
+                <ul class="listaPokemons"></ul>
+            </section>
+        </section>
+
+        <aside class="barraHistorico" aria-label="Histórico de Pokémon visualizados">
+            <header class="cabecalhoHistorico">
+                <span class="painelIcone" aria-hidden="true"></span>
+                <h2 class="tituloHistorico">Histórico</h2>
+                <button type="button" id="botaoLimparHistorico" class="botaoLimpar">Limpar</button>
+            </header>
+            <ul class="listaHistorico">
+                <li class="mensagemHistorico">Os Pokémon visualizados aparecerão aqui.</li>
+            </ul>
+        </aside>
+    </main>
+</body>
+</html>

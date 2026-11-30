@@ -1,0 +1,1292 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 16px;
+    background: radial-gradient(circle at top, #1b3a63 0%, #0f2342 45%, #0a1628 100%);
+    font-family: "Roboto", Arial, sans-serif;
+}
+
+button {
+    font-family: inherit;
+}
+
+button:focus-visible {
+    outline: 3px solid #1e88e5;
+    outline-offset: 2px;
+}
+
+.visualmenteOculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.corpo {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+    max-width: 1480px;
+    padding: 10px;
+    background-color: #c8321a;
+    border-radius: 28px;
+    border-bottom: 10px solid #8f200e;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+.barraEsquerda {
+    background-color: #d63a1f;
+    border: 2px solid #a82a12;
+    width: 300px;
+    flex-shrink: 0;
+    padding: 20px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    border-radius: 18px;
+}
+
+.cabecalhoIcone {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 0 6px;
+}
+
+.iconeLed {
+    background: radial-gradient(circle at 35% 30%, #8be0ff, #1e88e5 70%);
+    border: 4px solid #fff;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
+}
+
+.tituloPokedex {
+    margin: 0;
+    color: #fff;
+    font-size: 16px;
+    font-family: "Press Start 2P", monospace;
+    line-height: 1.4;
+}
+
+.selecao {
+    background-color: #8bac0f;
+    border: 10px solid #2b2b2b;
+    outline: 3px solid #1a1a1a;
+    width: 100%;
+    max-width: 260px;
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    color: #1f3a0f;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 8px;
+    font-family: "Press Start 2P", monospace;
+}
+
+.meioSelecao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.meioSelecao img {
+    width: 160px;
+    height: 160px;
+    image-rendering: pixelated;
+}
+
+.nomeTexto {
+    margin: 0;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.linhaSuperior {
+    width: 100%;
+    text-align: center;
+    font-size: 9px;
+    text-transform: uppercase;
+}
+
+.linhaSuperior p,
+.linhaInferior p {
+    margin: 0;
+}
+
+.linhaInferior {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 9px;
+}
+
+/* ===== BOTÃO SHINY ===== */
+.botaoShiny {
+    width: 100%;
+    max-width: 260px;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 3px solid #2b2b2b;
+    border-radius: 8px;
+    background-color: #f2f2ee;
+    color: #2b2b2b;
+    font-family: "Press Start 2P", monospace;
+    font-size: 10px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #000;
+    transition: background-color 0.15s ease;
+}
+
+.botaoShiny:hover {
+    background-color: #fff;
+}
+
+.botaoShiny:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #000;
+}
+
+.botaoShiny.ativo {
+    background-color: #ffd84a;
+}
+
+/* ===== ANTERIOR / PRÓXIMO (botões de texto) ===== */
+.botoes {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: 260px;
+}
+
+.proximo,
+.anterior {
+    flex: 1;
+    min-height: 40px;
+    padding: 0 6px;
+    border: 3px solid #2b2b2b;
+    border-radius: 8px;
+    background-color: #f2f2ee;
+    color: #2b2b2b;
+    font-family: "Press Start 2P", monospace;
+    font-size: 9px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #000;
+    transition: background-color 0.15s ease;
+}
+
+.proximo:hover,
+.anterior:hover {
+    background-color: #fff;
+}
+
+.proximo:active,
+.anterior:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #000;
+}
+
+/* ===== BOTÃO + INFORMAÇÕES E PAINEL ===== */
+.botaoInfo.ativo {
+    background-color: #cfe9ff;
+}
+
+.painelInfo {
+    width: 100%;
+    max-width: 260px;
+    padding: 10px;
+    background-color: #eceff1;
+    border: 3px solid #2b2b2b;
+    border-radius: 12px;
+    box-shadow: 0 3px 0 #000;
+}
+
+.painelInfo[hidden] {
+    display: none;
+}
+
+.painelCabecalho {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.painelIcone {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    border: 3px solid #2b2b2b;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #8be0ff, #1e88e5 70%);
+}
+
+.painelTitulo {
+    margin: 0;
+    font-family: "Press Start 2P", monospace;
+    font-size: 10px;
+    line-height: 1.4;
+    color: #2b2b2b;
+}
+
+.painelAbas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.painelAba {
+    flex: 1 1 auto;
+    min-height: 32px;
+    padding: 0 8px;
+    border: 2px solid #c9cfd2;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #3a4043;
+    font-family: "Press Start 2P", monospace;
+    font-size: 8px;
+    cursor: pointer;
+    transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.painelAba:hover {
+    background-color: #f0f2f3;
+}
+
+.painelAba.ativa {
+    background-color: #ef2d0b;
+    border-color: #ef2d0b;
+    color: #fff;
+}
+
+.painelConteudo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.infoBloco {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #2b2b2b;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.infoBloco p {
+    margin: 0;
+}
+
+.infoTitulo {
+    margin: 0 0 8px;
+    font-family: "Press Start 2P", monospace;
+    font-size: 8px;
+    font-weight: normal;
+    line-height: 1.5;
+    color: #c8321a;
+}
+
+.infoMensagem {
+    margin: 0;
+    padding: 6px 0;
+    font-size: 12px;
+    text-align: center;
+    color: #6f7678;
+}
+
+.chipInfo {
+    display: inline-block;
+    margin: 0 4px 4px 0;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background-color: #b9c0c4;
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.chipInfo.neutro {
+    background-color: #eceeec;
+    color: #3a4043;
+}
+
+.multiplicador {
+    margin-left: 4px;
+    opacity: 0.9;
+}
+
+.listaLocais {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 12px;
+}
+
+.listaLocais li {
+    padding: 5px 0;
+    border-bottom: 1px solid #eceeec;
+}
+
+.listaLocais li:last-child {
+    border-bottom: none;
+}
+
+.listaLocais .maisLocais {
+    color: #6f7678;
+    font-style: italic;
+}
+
+/* ===== LOCALIZAÇÃO: clicar no local abre os detalhes ===== */
+.dicaLocais {
+    margin: 0 0 6px;
+    font-size: 11px;
+    color: #6f7678;
+}
+
+.botaoLocal {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 2px 0;
+    border: none;
+    background: none;
+    color: #2b2b2b;
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.botaoLocal:hover {
+    color: #c8321a;
+}
+
+.setaLocal {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background-color: #eceeec;
+    color: #3a4043;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.botaoLocal[aria-expanded="true"] .setaLocal {
+    background-color: #ef2d0b;
+    color: #fff;
+}
+
+.maisLocais button {
+    padding: 0;
+    border: none;
+    background: none;
+    color: #6f7678;
+    font-size: 12px;
+    font-style: italic;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.detalheLocal {
+    margin-top: 8px;
+    padding: 8px;
+    background-color: #f4f6f7;
+    border-radius: 8px;
+}
+
+.detalheLocal[hidden] {
+    display: none;
+}
+
+.detalheTitulo {
+    margin: 0 0 6px;
+    font-family: "Press Start 2P", monospace;
+    font-size: 7px;
+    line-height: 1.5;
+    color: #c8321a;
+}
+
+.versaoLocal {
+    padding: 6px 0;
+    border-top: 1px solid #e0e4e6;
+}
+
+.versaoLocal:first-of-type {
+    border-top: none;
+}
+
+.versaoTopo {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 12px;
+}
+
+.chanceLocal {
+    flex-shrink: 0;
+    font-size: 10px;
+    color: #6f7678;
+}
+
+.metodoLocal {
+    margin: 2px 0 0;
+    font-size: 11px;
+    color: #3a4043;
+}
+
+@media (max-width: 800px) {
+    .painelInfo {
+        max-width: 100%;
+    }
+}
+
+.meioGrid {
+    background-color: #eceff1;
+    flex: 1;
+    min-width: 0;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+    border-radius: 18px;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+/* ===== CARTÃO DE DETALHES + ESTRELA ===== */
+.cartaoDetalhes {
+    position: relative;
+    width: 100%;
+}
+
+.estatisticas {
+    background-color: #fff;
+    border-radius: 12px;
+    min-height: 150px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 14px 72px 14px 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.estatisticas img {
+    width: 110px;
+    height: 110px;
+    padding: 8px;
+    background-color: #eef0f1;
+    border-radius: 8px;
+    image-rendering: pixelated;
+    flex-shrink: 0;
+}
+
+.botaoFavoritar {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: none;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background-color: #f2f2ee;
+    color: #6e7275;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.botaoFavoritar:hover {
+    transform: translateY(-2px);
+}
+
+.botaoFavoritar.ativo {
+    background-color: #fff0b5;
+    color: #c67e00;
+}
+
+.botaoFavoritar svg {
+    width: 23px;
+    height: 23px;
+    fill: currentColor;
+}
+
+.linhaBusca {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.habilidades {
+    background-color: #fff;
+    border-radius: 10px;
+    flex: 0.6;
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.habilidades p {
+    margin: 0;
+}
+
+.pesquisa {
+    flex: 1;
+    min-height: 44px;
+}
+
+.pesquisa input {
+    width: 100%;
+    height: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 14px;
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    outline: none;
+}
+
+.pesquisa input:focus {
+    box-shadow: 0 0 0 2px #1e88e5;
+}
+
+.filtrosTipo {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.botaoFiltro {
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: none;
+    background-color: #b9c0c4;
+    color: #fff;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 12px;
+    text-transform: uppercase;
+    transition: transform 0.1s ease, filter 0.1s ease;
+}
+
+.botaoFiltro:hover {
+    filter: brightness(1.08);
+}
+
+.botaoFiltro.ativo {
+    outline: 3px solid #2b2b2b;
+    transform: scale(1.05);
+}
+
+/* ===== FILTRO POR LETRA INICIAL ===== */
+.filtrosLetra {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.botaoLetra {
+    min-width: 34px;
+    min-height: 34px;
+    padding: 0 10px;
+    border: 2px solid #c9cfd2;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #3a4043;
+    font-family: "Press Start 2P", monospace;
+    font-size: 9px;
+    cursor: pointer;
+    transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.botaoLetra:hover {
+    background-color: #f0f2f3;
+}
+
+.botaoLetra.ativo {
+    background-color: #ef2d0b;
+    border-color: #ef2d0b;
+    color: #fff;
+}
+
+/* ===== FILTRO POR RARIDADE ===== */
+.filtrosRaridade {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.botaoRaridade {
+    padding: 6px 16px;
+    border: 2px solid transparent;
+    border-radius: 20px;
+    background-color: #9aa3a7;
+    color: #fff;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 12px;
+    text-transform: uppercase;
+    transition: transform 0.1s ease, filter 0.1s ease;
+}
+
+.botaoRaridade[data-raridade="all"]      { background-color: #6e7275; }
+.botaoRaridade[data-raridade="comum"]    { background-color: #8d969a; }
+.botaoRaridade[data-raridade="raro"]     { background-color: #1e88e5; }
+.botaoRaridade[data-raridade="lendario"] { background-color: #d99a00; }
+.botaoRaridade[data-raridade="mitico"]   { background-color: #8e44ad; }
+
+.botaoRaridade:hover {
+    filter: brightness(1.08);
+}
+
+.botaoRaridade.ativo {
+    outline: 3px solid #2b2b2b;
+    transform: scale(1.05);
+}
+
+/* bolinha de raridade no canto do card (só raro, lendário e mítico) */
+.seloRaridade {
+    position: absolute;
+    left: 6px;
+    bottom: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+.seloRaridade[data-raridade="raro"]     { background-color: #1e88e5; }
+.seloRaridade[data-raridade="lendario"] { background-color: #d99a00; }
+.seloRaridade[data-raridade="mitico"]   { background-color: #8e44ad; }
+
+/* ===== ABAS TODOS / FAVORITOS ===== */
+.abas {
+    display: flex;
+    gap: 8px;
+    margin-bottom: -12px; /* encosta as abas na moldura da lista */
+    padding: 6px 8px 0;
+    background-color: #fff;
+    border-radius: 12px 12px 0 0;
+}
+
+.aba {
+    min-height: 38px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 8px 8px 0 0;
+    background-color: #eceeec;
+    color: #6f7678;
+    font-family: "Press Start 2P", monospace;
+    font-size: 9px;
+    cursor: pointer;
+}
+
+.aba:hover {
+    filter: brightness(0.97);
+}
+
+.aba.ativa {
+    background-color: #ef2d0b;
+    color: #fff;
+}
+
+.molduraLista {
+    background-color: #fff;
+    border-top: 4px solid #ef2d0b;
+    border-radius: 0 0 12px 12px;
+    padding: 16px;
+    width: 100%;
+    max-height: 420px;
+    overflow-y: auto;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.listaPokemons {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 10px;
+}
+
+.mensagemLista {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 14px;
+}
+
+.itemPokemon {
+    position: relative;
+}
+
+.cardPokemon {
+    background-color: #f7f7f7;
+    border-radius: 12px;
+    border: 2px solid #e0e0e0;
+    width: 100%;
+    height: 100%;
+    padding: 10px 6px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cardPokemon:hover {
+    transform: scale(1.05);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.cardPokemon.selecionado {
+    outline: 3px solid #58c63d;
+    background-color: #fff;
+}
+
+.cardPokemon img {
+    width: 70px;
+    height: 70px;
+    image-rendering: pixelated;
+}
+
+/* estrela individual em cada card */
+.estrelaCard {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    z-index: 2;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background-color: rgba(255, 255, 255, 0.93);
+    color: #687174;
+    cursor: pointer;
+}
+
+.estrelaCard:hover {
+    color: #c67e00;
+    background-color: #fff2bc;
+}
+
+.estrelaCard.ativo {
+    color: #c67e00;
+    background-color: #fff0b5;
+}
+
+.estrelaCard svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+
+/* número, nome e tipos dentro de cada card */
+.numeroCard {
+    display: block;
+    font-family: "Press Start 2P", monospace;
+    font-size: 7px;
+    color: #6f7678;
+}
+
+.nomeCard {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: capitalize;
+    color: #2b2b2b;
+    overflow-wrap: anywhere;
+}
+
+.tiposCard {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+}
+
+.chipTipoCard {
+    padding: 2px 8px;
+    border-radius: 20px;
+    color: #fff;
+    font-size: 9px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* ===== TOPO: nome, tipos, descrição e medidas ===== */
+.caixaSprite {
+    align-self: stretch;
+    flex-shrink: 0;
+    width: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #eef0f1;
+    border-radius: 8px;
+}
+
+.caixaSprite img {
+    padding: 0;
+    background: none;
+}
+
+.conteudoTopo {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.conteudoTopo .barrasStatus {
+    flex: none;
+}
+
+.tituloTopo {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.nomeTopo {
+    margin: 0;
+    font-family: "Press Start 2P", monospace;
+    font-size: 18px;
+    line-height: 1.3;
+    text-transform: capitalize;
+    color: #2b2b2b;
+}
+
+.numeroTopo {
+    font-family: "Press Start 2P", monospace;
+    font-size: 9px;
+    color: #6f7678;
+}
+
+.tiposTopo {
+    display: flex;
+    gap: 4px;
+}
+
+.tiposTopo .chipTipoCard {
+    padding: 3px 10px;
+    font-size: 10px;
+}
+
+.descricaoTopo {
+    margin: 0;
+    font-size: 14px;
+    color: #3a4043;
+}
+
+.medidasTopo {
+    margin: 0;
+    display: flex;
+    gap: 14px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #2b2b2b;
+}
+
+/* ===== BARRAS DE STATUS ===== */
+.barrasStatus {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.linhaStatus {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.rotuloStatus {
+    width: 46px;
+    flex-shrink: 0;
+    font-family: "Press Start 2P", monospace;
+    font-size: 8px;
+}
+
+.trilhoStatus {
+    flex: 1;
+    height: 8px;
+    background-color: #e3e3e3;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.barraStatus {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+
+.barraVermelha {
+    background-color: #f0583f;
+}
+
+.barraLaranja {
+    background-color: #f5a623;
+}
+
+.valorStatus {
+    width: 28px;
+    flex-shrink: 0;
+    text-align: right;
+    font-size: 12px;
+}
+
+/* ===== BOTÕES QUE ESCOLHEM O FILTRO (tipos / letras / raridade) ===== */
+.seletorFiltro {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.botaoSeletor {
+    padding: 6px 18px;
+    border: none;
+    border-radius: 20px;
+    background-color: #9aa3a7;
+    color: #fff;
+    font-weight: bold;
+    font-size: 12px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: filter 0.1s ease;
+}
+
+.botaoSeletor:hover {
+    filter: brightness(1.08);
+}
+
+.botaoSeletor.ativo {
+    background-color: #ef2d0b;
+}
+
+.filtrosTipo[hidden],
+.filtrosLetra[hidden],
+.filtrosRaridade[hidden] {
+    display: none;
+}
+
+/* ===== BOTÕES ESCUROS DA BARRA LARANJA (visual de console) ===== */
+.botaoShiny,
+.proximo,
+.anterior {
+    background-color: #2b2b2b;
+    border-color: #111;
+    color: #f2f2ee;
+}
+
+.botaoShiny:hover,
+.proximo:hover,
+.anterior:hover {
+    background-color: #3d4346;
+}
+
+/* botão ligado "acende" */
+.botaoShiny.ativo,
+.botaoShiny.ativo:hover {
+    background-color: #ffd84a;
+    color: #2b2b2b;
+}
+
+.botaoInfo.ativo,
+.botaoInfo.ativo:hover {
+    background-color: #cfe9ff;
+    color: #2b2b2b;
+}
+
+/* ===== HISTÓRICO (ao lado da Pokédex) ===== */
+.barraHistorico {
+    background-color: #eceff1;
+    width: 260px;
+    flex-shrink: 0;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-radius: 18px;
+    contain: size; /* o histórico não estica a Pokédex: ele se ajusta à altura das outras colunas */
+}
+
+.cabecalhoHistorico {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tituloHistorico {
+    flex: 1;
+    margin: 0;
+    font-family: "Press Start 2P", monospace;
+    font-size: 11px;
+    line-height: 1.4;
+    color: #2b2b2b;
+}
+
+.botaoLimpar {
+    padding: 5px 12px;
+    border: none;
+    border-radius: 20px;
+    background-color: #9aa3a7;
+    color: #fff;
+    font-weight: bold;
+    font-size: 11px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: filter 0.1s ease;
+}
+
+.botaoLimpar:hover {
+    filter: brightness(1.08);
+}
+
+.listaHistorico {
+    flex: 1 1 0;
+    min-height: 0;
+    margin: 0;
+    padding: 10px;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.mensagemHistorico {
+    padding: 20px 0;
+    text-align: center;
+    font-size: 14px;
+    color: #6f7678;
+}
+
+.cardHistorico {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    background-color: #f7f7f7;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.cardHistorico:hover {
+    transform: scale(1.02);
+}
+
+.cardHistorico.selecionado {
+    outline: 3px solid #58c63d;
+    background-color: #fff;
+}
+
+.cardHistorico img {
+    width: 48px;
+    height: 48px;
+    padding: 4px;
+    flex-shrink: 0;
+    background-color: #fff;
+    border-radius: 8px;
+    image-rendering: pixelated;
+}
+
+.textoHistorico {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.textoHistorico strong {
+    font-size: 13px;
+    text-transform: capitalize;
+    color: #2b2b2b;
+}
+
+.textoHistorico small {
+    font-size: 11px;
+    text-transform: capitalize;
+    color: #6f7678;
+}
+
+/* telas médias: o histórico desce para baixo da Pokédex */
+@media (max-width: 1100px) {
+    .corpo {
+        flex-wrap: wrap;
+    }
+
+    .barraHistorico {
+        width: 100%;
+        contain: none;
+    }
+
+    .listaHistorico {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        flex: none;
+        max-height: 300px;
+    }
+}
+
+@media (max-width: 800px) {
+    .corpo {
+        flex-wrap: nowrap;
+    }
+}
+
+@media (max-width: 1024px) {
+    body {
+        padding: 20px 12px;
+    }
+}
+
+@media (max-width: 800px) {
+    .corpo {
+        flex-direction: column;
+    }
+
+    .barraEsquerda {
+        width: 100%;
+    }
+
+    .meioGrid {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px 8px;
+    }
+
+    .corpo {
+        padding: 8px;
+        border-radius: 20px;
+    }
+
+    .meioGrid {
+        padding: 10px;
+    }
+
+    .estatisticas {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px;
+        padding-top: 56px; /* espaço para a estrela no canto */
+    }
+
+    .caixaSprite {
+        align-self: center;
+        padding: 8px;
+    }
+
+    .nomeTopo {
+        font-size: 14px;
+    }
+
+    .linhaBusca {
+        flex-direction: column;
+    }
+
+    .habilidades {
+        flex: none;
+    }
+
+    .molduraLista {
+        max-height: 360px;
+        padding: 10px;
+    }
+
+    .listaPokemons {
+        grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+        gap: 8px;
+    }
+
+    .cardPokemon img {
+        width: 56px;
+        height: 56px;
+    }
+
+    .aba {
+        padding: 0 10px;
+        font-size: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}

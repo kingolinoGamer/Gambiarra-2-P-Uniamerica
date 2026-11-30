@@ -1,0 +1,3 @@
+- A finalização do codigo teve implementções finais como
+- historico dos pokemons agora
+- e informações extras como localização, breeding e fraquezas e imunidade/resistencia de cadda pokemon
