@@ -1,0 +1,2 @@
+- A primeira implementação do quarto mensal foi uma aba separada para cada pokemon favoritado
+- Seguindo o que foi feito conforme o prototipo de alta fidelidade
