@@ -1,4 +1,4 @@
-# Pokédex - Gambiarra 2P
+# Pokédex - Gambiarra
 
 Projeto em grupo da Uniamerica: uma Pokédex para consultar Pokémon, desenvolvida seguindo práticas ágeis (Scrum) e com documentação de requisitos.
 
